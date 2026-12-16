@@ -24,6 +24,12 @@ cd claude-skills && ./install.sh --hooks
 Leave out `--hooks` to skip Impeccable's automatic design checks.
 After a `git pull`, run `./install.sh` again.
 
+## Skills gallery
+
+`gallery/` builds a searchable page of every installed skill, with
+descriptions in Portuguese. Rebuild it with `python3 gallery/build.py`;
+CLAUDE.md says how it is republished.
+
 ## Requirements
 
 - Impeccable downloads its engine binary from GitHub on first use.

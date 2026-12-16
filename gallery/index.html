@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeria de skills</title>
+<meta name="claude:search" content="Uma galeria pesquisável das skills do Claude Code instaladas, com descrições em português, agrupadas por origem (coleção pessoal, ambiente, plugins e Anthropic) e por tema. Busque por nome ou descrição, filtre por grupo clicando nas barras de distribuição e abra cada linha para ler a descrição completa e copiar o comando. Parece um catálogo ou inventário de extensões.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mut:light-dark(#575d6b,#a0a7b3);--line:light-dark(#e4e6eb,#262b34);--tint:light-dark(#f3f5f8,#171c24);--red:light-dark(#c1121f,#ff6b73);--blue:light-dark(#0b4f8a,#79b6ec);--blue-t:light-dark(#dbe7f2,#1b2d40);--red-t:light-dark(#f8dfe1,#3d1b20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px;scrollbar-color:var(--mut) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip;caret-color:var(--red)}
+::selection{background:var(--red-t);color:var(--ink)}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{padding-block:clamp(28px,5vw,64px) clamp(20px,3vw,36px)}
+h1{font-weight:600;font-size:clamp(36px,5.4vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.lede{margin:0 0 clamp(24px,4vw,40px);max-width:64ch;font-size:clamp(17px,1.6vw,19px);color:var(--mut);text-wrap:pretty}
+.lede b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.dist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px clamp(28px,5vw,64px)}
+.dist h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--mut)}
+.rows{display:grid;gap:2px}
+.br{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 2.4em;align-items:center;gap:10px;min-height:34px;padding:0 6px;border:0;border-radius:4px;background:transparent;color:var(--ink);font:15px Literata,serif;text-align:start;cursor:pointer}
+.br:hover{background:var(--tint)}
+.br span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br .t{height:12px;background:var(--line);border-radius:2px;overflow:hidden}
+.br .t i{display:block;height:100%;background:var(--blue);border-radius:2px;transition:background .2s}
+.br b{font-weight:600;text-align:end;font-variant-numeric:tabular-nums}
+.br[aria-pressed=true]{background:var(--red-t)}
+.br[aria-pressed=true] .t i{background:var(--red)}
+.tools{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line);padding-block:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.find{position:relative;flex:1 1 260px}
+.find svg{position:absolute;left:13px;top:50%;translate:0 -50%;width:18px;height:18px;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round;pointer-events:none}
+input[type=search]{width:100%;font:16px Literata,serif;padding:10px 14px 10px 40px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+input[type=search]::placeholder{color:var(--mut)}
+input[type=search]:hover{border-color:var(--mut)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:3px;background:var(--tint);border-radius:8px}
+.seg button{font:15px Literata,serif;min-height:38px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:var(--mut);cursor:pointer;white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button small{font-size:13px;font-variant-numeric:tabular-nums;margin-left:4px}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.state{font-size:14px;color:var(--mut);display:flex;gap:10px;align-items:center;flex-wrap:wrap;width:100%}
+.state:empty{display:none}
+.pill{font:14px Literata,serif;min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);cursor:pointer}
+.pill{display:inline-flex;align-items:center;gap:6px}.pill .x{width:14px;height:14px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+.pill:hover{border-color:var(--mut)}
+main{padding-bottom:48px}
+.sec{margin:clamp(32px,4vw,48px) 0 4px;display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.sec h3{margin:0;font-size:clamp(22px,2.4vw,26px);font-weight:600;line-height:1.15}
+.sec p{margin:0;color:var(--mut);font-size:14px;flex:1 1 320px}
+.sec b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+ul{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid var(--line)}
+.it{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:4px 28px;width:100%;padding:14px 6px;border:0;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer;border-radius:4px}
+.it:hover{background:var(--tint)}
+.it h4{margin:0;font-size:16.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.it .d{margin:0;font-size:15px;line-height:1.5;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:72ch}
+.it .sim{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--red)}
+li.open .it{background:var(--tint)}
+li.open .d{-webkit-line-clamp:unset;color:var(--ink)}
+.more{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:4px 28px;padding:0 6px 16px;background:var(--tint);border-radius:0 0 4px 4px}
+.more .row{grid-column:2;gap:8px 16px}
+.meta{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.copy{font:14px Literata,serif;min-height:40px;padding:0 14px;border:1px solid var(--blue);border-radius:6px;background:var(--bg);color:var(--blue);cursor:pointer}
+.copy:hover{background:var(--blue);color:var(--bg)}
+code{font-size:.92em}
+mark{background:var(--red-t);color:inherit;border-radius:2px;padding:0 1px}
+.empty{padding:48px 0;max-width:52ch}
+.empty h3{margin:0 0 6px;font-size:22px;font-weight:600}
+.empty p{margin:0 0 14px;color:var(--mut)}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-block:28px 40px}
+footer p{margin:0;max-width:80ch}
+@media(max-width:640px){.it,.more{grid-template-columns:minmax(0,1fr)}.more .row{grid-column:1}.br{grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 1.8em;gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Galeria de skills</h1>
+  <p class="lede" id="lede">Carregando o inventário de skills…</p>
+  <div class="dist" id="dist"></div>
+ </div>
+</header>
+<div class="tools band">
+ <div class="wrap">
+  <div class="row">
+   <label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="q" placeholder="Buscar: legenda, voz, instagram…" aria-label="Buscar skills" autocomplete="off"></label>
+   <div class="seg" id="src" role="group" aria-label="Origem"></div>
+   <div class="state" id="state" aria-live="polite"></div>
+  </div>
+ </div>
+</div>
+<main class="band">
+ <div class="wrap" id="list"></div>
+</main>
+<footer class="band">
+ <div class="wrap"><p>Gerado em <span id="built">—</span> por <code>gallery/build.py</code> do repositório claude-skills, a partir do repositório, de <code>~/.claude/skills</code>, das skills sincronizadas da Anthropic e dos plugins em <code>~/.claude/plugins</code>. As descrições em português ficam em <code>gallery/descricoes.json</code>. “Parecida com” marca skills de nome quase igual, para revisar se são duplicadas.</p></div>
+</footer>
+<script>
+{
+const SRC={repo:'Minha coleção',env:'Ambiente',plugin:'Plugins',anthropic:'Anthropic'};
+const NOTE={repo:'Do seu repositório claude-skills.',env:'Já vêm instaladas em ~/.claude/skills neste ambiente.',anthropic:'Skills prontas da Anthropic, sincronizadas automaticamente.'};
+const ORDER=['repo','env','plugin','anthropic'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const $=id=>document.getElementById(id);
+let S=[],PL={},st={src:'all',grp:null,q:'',open:null};
+try{const v=JSON.parse(localStorage.getItem('sg')||'{}');if(SRC[v.src])st.src=v.src}catch(e){}
+const key=s=>s.replace(/^md-/,'');
+const cnt=src=>S.filter(s=>src==='all'||s.src===src).length;
+function groups(src){const m={};S.filter(s=>s.src===src).forEach(s=>m[s.grp]=(m[s.grp]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
+function hl(t){const e=esc(t);if(!st.q)return e;const n=norm(st.q);const src=norm(t);let out='',i=0,j;
+ if(n.length<2)return e;
+ // destaca sem acento no termo, preservando o texto original
+ while((j=src.indexOf(n,i))>-1){out+=esc(t.slice(i,j))+'<mark>'+esc(t.slice(j,j+n.length))+'</mark>';i=j+n.length}
+ return out+esc(t.slice(i))}
+function head(){
+ const pn=Object.keys(PL).length;
+ $('lede').innerHTML=`<b>${S.length} skills</b> à disposição. <b>${cnt('env')}</b> já vêm do ambiente, quase todas de vídeo e mídia gerada; <b>${cnt('plugin')}</b> chegam por <b>${pn}</b> plugins de design e produto; <b>${cnt('anthropic')}</b> são da Anthropic e <b>${cnt('repo')}</b> são da sua coleção. Clique num grupo para filtrar.`;
+ $('dist').innerHTML=[['env','Ambiente por tema'],['plugin','Plugins']].map(([src,t])=>{const g=groups(src),mx=g[0]?g[0][1]:1;
+  return `<div><h2>${t}</h2><div class="rows">${g.map(([n,v])=>`<button class="br" data-g="${esc(n)}" aria-pressed="false"><span>${esc(n)}</span><span class="t"><i style="width:${(v/mx*100).toFixed(1)}%"></i></span><b>${v}</b></button>`).join('')}</div></div>`}).join('');
+ $('src').innerHTML=[['all','Todas'],...ORDER.map(k=>[k,SRC[k]])].map(([k,l])=>`<button data-k="${k}" aria-pressed="false">${l}<small>${cnt(k)}</small></button>`).join('');
+}
+function similar(s){return S.filter(o=>o!==s&&key(o.n)===key(s.n)).map(o=>o.n)}
+function item(s){
+ const id=s.src+':'+s.n,open=st.open===id,sim=similar(s),cmd=s.src==='plugin'?`/${s.grp}:${s.n}`:`/${s.n}`;
+ return `<li class="${open?'open':''}"><button class="it" data-id="${esc(id)}" aria-expanded="${open}">
+ <h4>${hl(s.n)}${sim.length?`<span class="sim">Parecida com ${esc(sim.join(', '))}</span>`:''}</h4>
+ <p class="d">${s.d?hl(s.d):'Ainda sem descrição em português.'}</p></button>
+ ${open?`<div class="more"><span></span><div class="row"><button class="copy" data-c="${esc(cmd)}">Copiar ${esc(cmd)}</button><span class="meta">${esc(SRC[s.src])} · ${esc(s.grp)} · ${s.l} linhas no SKILL.md · ${s.f} arquivo${s.f>1?'s':''}${s.src==='plugin'&&PL[s.grp]&&PL[s.grp].v?' · plugin v'+esc(PL[s.grp].v):''}</span></div></div>`:''}</li>`}
+function render(){
+ try{localStorage.setItem('sg',JSON.stringify({src:st.src}))}catch(e){}
+ document.querySelectorAll('#src button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.src));
+ document.querySelectorAll('.br').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===st.grp));
+ const q=norm(st.q);
+ const f=S.filter(s=>(st.src==='all'||s.src===st.src)&&(!st.grp||s.grp===st.grp)&&(!q||norm(s.n+' '+s.d+' '+s.grp).includes(q)));
+ const bits=[];if(st.grp)bits.push(`<button class="pill" id="xg">Grupo: ${esc(st.grp)}<svg viewBox="0 0 24 24" aria-hidden="true" class="x"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);if(st.q)bits.push(`<button class="pill" id="xq">Busca: “${esc(st.q)}”<svg viewBox="0 0 24 24" aria-hidden="true" class="x"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
+ $('state').innerHTML=(st.grp||st.q||st.src!=='all')?`<span>${f.length} de ${S.length} skills</span>${bits.join('')}`:'';
+ if(!f.length){$('list').innerHTML=`<div class="empty"><h3>Nada encontrado</h3><p>Nenhuma skill de ${st.src==='all'?'qualquer origem':esc(SRC[st.src])} bate com esse filtro. Tente outra palavra ou veja todas.</p><button class="pill" id="reset">Ver todas as skills</button></div>`;return}
+ let h='';
+ ORDER.forEach(src=>{const gs=src==='anthropic'?['Anthropic']:groups(src).map(x=>x[0]);
+  gs.forEach(gr=>{const items=f.filter(s=>s.src===src&&s.grp===gr);if(!items.length)return;
+   const title=src==='repo'?'Minha coleção':src==='anthropic'?'Anthropic':gr;
+   const note=src==='plugin'?(PL[gr]?.d||''):src==='repo'?`${NOTE.repo} Tema: ${gr}.`:(NOTE[src]||'');
+   h+=`<section><div class="sec"><h3>${esc(title)}</h3><p><b>${items.length}</b> · ${esc(SRC[src])}${note?' · '+esc(note):''}</p></div><ul>${items.map(item).join('')}</ul></section>`})});
+ $('list').innerHTML=h;
+}
+const reset=()=>{st.grp=null;st.q='';st.src='all';$('q').value='';render()};
+$('q').addEventListener('input',e=>{st.q=e.target.value.trim();st.open=null;render()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Escape'){st.q='';e.target.value='';render()}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('q').focus()}});
+$('src').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.src=b.dataset.k;if(st.grp&&st.src!=='all'&&!S.some(s=>s.src===st.src&&s.grp===st.grp))st.grp=null;render()});
+$('dist').addEventListener('click',e=>{const b=e.target.closest('.br');if(!b)return;st.grp=st.grp===b.dataset.g?null:b.dataset.g;if(st.grp)st.src='all';render();if(st.grp)$('list').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+$('state').addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;if(b.id==='xg')st.grp=null;else if(b.id==='xq'){st.q='';$('q').value=''}else return;render()});
+$('list').addEventListener('click',async e=>{
+ if(e.target.id==='reset'){reset();return}
+ const cp=e.target.closest('.copy');
+ if(cp){try{await navigator.clipboard.writeText(cp.dataset.c);cp.textContent='Copiado'}catch(x){cp.textContent=cp.dataset.c+' (copie à mão)'}return}
+ const it=e.target.closest('.it');if(!it)return;
+ st.open=st.open===it.dataset.id?null:it.dataset.id;render();
+ const n=document.querySelector(`.it[data-id="${CSS.escape(it.dataset.id)}"]`);n&&n.focus({preventScroll:true})});
+fetch('skills.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{S=d.skills;PL=d.plugins;
+ if(d.built){const[y,m,dd]=d.built.split('-');$('built').textContent=`${dd}/${m}/${y}`}
+ head();render()}).catch(()=>{$('lede').textContent='Não consegui carregar a lista de skills (skills.json). Recarregue a página; se continuar, rode gallery/build.py e publique de novo.'});
+}
+</script>
+</body>
+</html>
